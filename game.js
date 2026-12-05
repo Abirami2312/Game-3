@@ -86,7 +86,7 @@ function loop(now) {
     }
   });
   particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }); particles = particles.filter(p => p.life > 0);
-  score += Math.floor(car.v * dt * .08); if (integrity <= 0) return finish(false);
+  score += Math.floor(car.v * dt * .09); if (integrity <= 0) return finish(false);
   if (mission.time && elapsed >= mission.time) return finish(false);
   if (distance >= 1800) return finish(true);
   update(); draw(); requestAnimationFrame(loop);
