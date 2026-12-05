@@ -100,12 +100,12 @@ function finish(win) {
   if (win) $('nextBtn').classList.remove('hidden'); update();
 }
 function buyUpgrade() {
-  const price = 8 + (save.engine || 0) * 7;
+  const price = 8 + (save.engine || 0) * 8;
   if ((save.coins || 0) < price) { $('upgradeBtn').textContent = `NEED ${price} BOLTS`; setTimeout(updateUpgradeLabel, 1300); return; }
   save.coins -= price; save.engine = (save.engine || 0) + 1; localStorage.setItem('railRunnerSave', JSON.stringify(save));
   beep(700, .1); updateUpgradeLabel();
 }
-function updateUpgradeLabel() { $('upgradeBtn').textContent = `ENGINE UPGRADE · ${8 + (save.engine || 0) * 7} BOLTS`; }
+function updateUpgradeLabel() { $('upgradeBtn').textContent = `ENGINE UPGRADE · ${8 + (save.engine || 0) * 8} BOLTS`; }
 function update() {
   const mission = tracks[level]; $('level').textContent = String(level + 1).padStart(2, '0');
   $('time').textContent = mission.time ? clock(Math.max(0, mission.time - elapsed)) : clock(elapsed);
