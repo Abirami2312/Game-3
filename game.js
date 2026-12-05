@@ -68,7 +68,7 @@ function loop(now) {
   car.x = Math.max(CX - 74, Math.min(CX + 74, car.x));
   distance += car.v * dt; invincible = Math.max(0, invincible - dt); shield = Math.max(0, shield - dt);
   hazards.forEach(h => {
-    h.x = CX + Math.sin(anim * h.speed + h.phase) * 63; h.y += (car.v * .17 + 12) * dt;
+    h.x = CX + Math.sin(anim * h.speed + h.phase) * 63; h.y += (car.v * .17 + 15) * dt;
     if (h.y > H + 20) { h.y = -30; h.hit = false; }
     if (invincible <= 0 && !h.hit && Math.abs(h.y - car.y) < 29 && Math.abs(h.x - car.x) < 35) {
       h.hit = true; combo = 0; invincible = .9; if (shield) shield = 0; else integrity -= 18;
