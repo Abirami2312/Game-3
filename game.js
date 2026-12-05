@@ -64,7 +64,7 @@ function loop(now) {
   if (keys.shift && car.v > 70 && boost < 1.5) { car.v = Math.min(340, car.v + 170 * dt); boost += dt; }
   else boost = Math.max(0, boost - dt * .65);
   const steer = (keys.a || keys.arrowleft ? -1 : 0) + (keys.d || keys.arrowright ? 1 : 0);
-  car.x += steer * 210 * dt * (.45 + car.v / 180);
+  car.x += steer * 220 * dt * (.45 + car.v / 180);
   car.x = Math.max(CX - 74, Math.min(CX + 74, car.x));
   distance += car.v * dt; invincible = Math.max(0, invincible - dt); shield = Math.max(0, shield - dt);
   hazards.forEach(h => {
