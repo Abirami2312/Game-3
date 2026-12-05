@@ -142,7 +142,7 @@ function draw() {
   ctx.fillStyle = shield > 0 ? '#70d9ff' : '#c6f36a'; ctx.beginPath(); ctx.roundRect(-20, -25, 40, 50, 7); ctx.fill();
   ctx.fillStyle = '#31443a'; ctx.fillRect(-13, -16, 26, 12); ctx.fillStyle = '#e7f5d1'; ctx.fillRect(-11, -13, 22, 5);
   ctx.fillStyle = '#ffb454'; ctx.fillRect(-15, 17, 8, 4); ctx.fillRect(7, 17, 8, 4); ctx.restore();
-  if (rain) { ctx.strokeStyle = '#9dc7e455'; for (let i = 0; i < 65; i++) { const x = (i * 97 + anim * 160) % W, y = (i * 59 + anim * 320) % H; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 12); ctx.stroke(); } }
+  if (rain) { ctx.strokeStyle = '#9dc7e455'; for (let i = 0; i < 65; i++) { const x = (i * 97 + anim * 185) % W, y = (i * 59 + anim * 320) % H; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 12); ctx.stroke(); } }
   if (night) { const g = ctx.createRadialGradient(car.x, car.y, 45, car.x, car.y, 330); g.addColorStop(0, '#ffe3a522'); g.addColorStop(1, '#000a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   ctx.fillStyle = '#edf4ed'; ctx.font = 'bold 12px Inter'; ctx.fillText(`${mission.weather.toUpperCase()} · ${mission.name.toUpperCase()}`, 22, 28);
   ctx.fillStyle = '#c6f36a'; ctx.font = '11px Inter'; ctx.fillText(`ROUTE ${Math.min(100, Math.floor(distance / 18.5))}%`, CX + 72, 48);
