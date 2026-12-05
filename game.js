@@ -79,7 +79,7 @@ function loop(now) {
     p.y += car.v * .16 * dt;
     if (p.y > H + 15 && !p.taken) p.y = -20;
     if (!p.taken && Math.abs(p.y - car.y) < 28 && Math.abs(p.x - car.x) < 31) {
-      p.taken = true; combo++; coins++; score += 150 * Math.min(combo, 5);
+      p.taken = true; combo++; coins++; score += 175 * Math.min(combo, 5);
       if (p.type === 'repair') { repairs++; integrity = Math.min(100, integrity + 9); }
       else { car.v = Math.min(350, car.v + 90); }
       burst(p.x, p.y, p.type === 'repair' ? '#c6f36a' : '#70d9ff', 14); beep(620 + combo * 40, .07);
