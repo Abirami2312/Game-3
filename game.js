@@ -38,7 +38,7 @@ function start() {
   const mission = tracks[level]; car = { x: CX, y: 465, v: 0 }; elapsed = score = repairs = distance = combo = coins = anim = 0;
   integrity = 100; shield = Math.min(1, (save.shield || 0) * 1.5); boost = 0; invincible = 0;
   hazards = Array.from({ length: mission.hazards }, (_, i) => ({ x: CX, y: 125 + i * 115, phase: i * 1.8, speed: 1 + i * .13, hit: false }));
-  pickups = Array.from({ length: mission.target }, (_, i) => ({ x: CX + Math.sin(i * 2.3) * 45, y: 420 - i * 72, type: i % 4 === 3 ? 'boost' : 'repair', taken: false }));
+  pickups = Array.from({ length: mission.target }, (_, i) => ({ x: CX + Math.sin(i * 2.3) * 50, y: 420 - i * 72, type: i % 4 === 3 ? 'boost' : 'repair', taken: false }));
   particles = []; running = true; paused = false; last = performance.now();
   $('overlay').classList.add('hidden'); $('vehicleStatus').textContent = 'IN OPERATION'; $('nextBtn').classList.add('hidden');
   update(); requestAnimationFrame(loop);
