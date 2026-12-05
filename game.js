@@ -61,7 +61,7 @@ function loop(now) {
   const mission = tracks[level], up = keys.w || keys.arrowup, down = keys.s || keys.arrowdown;
   if (up) car.v = Math.min(car.v + 320 * dt, 270 + (save.engine || 0) * 15); else car.v *= Math.pow(.984, dt * 60);
   if (down) car.v = Math.max(0, car.v - 410 * dt);
-  if (keys.shift && car.v > 70 && boost < 1.5) { car.v = Math.min(340, car.v + 170 * dt); boost += dt; }
+  if (keys.shift && car.v > 70 && boost < 1.5) { car.v = Math.min(340, car.v + 185 * dt); boost += dt; }
   else boost = Math.max(0, boost - dt * .65);
   const steer = (keys.a || keys.arrowleft ? -1 : 0) + (keys.d || keys.arrowright ? 1 : 0);
   car.x += steer * 220 * dt * (.45 + car.v / 180);
