@@ -1,35 +1,35 @@
 # Rail Runner — G0271
 
-A single-screen 2D maintenance-vehicle game built with HTML5 Canvas, CSS and vanilla JavaScript.
+A browser based rail maintenance driving game built with HTML5 Canvas, CSS and vanilla JavaScript.
 
-## Run
-1. Extract `rail-runner.zip`.
-2. Open `index.html` in a modern browser.
-3. Enter any driver name and password on the demo login screen.
-4. Select **Start Shift**.
+## Play
 
-No server, database, package installation or API key is required.
+Open `index.html` in a modern browser. Enter any driver name and password at the training terminal. Progress and upgrades are saved in browser local storage. No server or package installation is needed.
 
-## Levels
-- **Level 1 — Training Yard:** Learn to drive along the rail line, collect three repair markers and reach the end without time pressure.
-- **Level 2 — Blocker Run:** Moving blockers cross the track, vehicle integrity can decrease on impact, and the shift has a 65-second deadline.
+## Stages
+
+1. **Training Yard** — Clear weather and no timer; learn to steer, collect kits and finish the route.
+2. **Signal Sprint** — Moving blockers and a 75-second deadline.
+3. **Storm Tunnels** — Rain, three blockers and a longer shift.
+4. **Night Express** — Night visibility, four blockers and the toughest deadline.
+
+Each stage has a route distance, repair kit goal, score and vehicle integrity meter. Hazards slow and damage the cart. Repair kits restore integrity; blue boost pickups grant a speed burst. Consecutive pickups increase the score combo.
 
 ## Controls
-- W / Up Arrow: Accelerate
-- S / Down Arrow: Brake
-- A / Left Arrow: Steer left
-- D / Right Arrow: Steer right
-- Space: Pause / resume
 
-## Features
-- Demo login page
-- Two playable levels
-- Canvas-drawn maintenance vehicle and rail track
-- Damaged track sections and repair markers
-- Moving blockers in Level 2
-- Score, timer, vehicle integrity and track-status HUD
-- Restart, pause/resume, win and lose states
+| Key | Action |
+| --- | --- |
+| W / Up | Accelerate |
+| S / Down | Brake |
+| A / Left | Steer left |
+| D / Right | Steer right |
+| Shift | Temporary boost |
+| Space | Pause or resume |
 
-## Note
-The login is a front-end demo gate only. It accepts any non-empty name and password; it does not provide secure authentication or store passwords.
-"# Game-3" 
+## Progression
+
+Rail bolts collected during runs are stored on this browser. Spend them on engine upgrades for a higher top speed. The game also stores your personal best, unlocked stage progress and upgrade levels. The sound button controls simple synthesized pickup and collision effects.
+
+## Notes
+
+The login screen is a demo gate only. It accepts any non-empty driver name and password and does not provide authentication. Save data is kept in `localStorage` on the current browser and device.

@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f12">
+  <meta name="description" content="Drive the maintenance cart, repair the rails and clear four challenging shifts in Rail Runner.">
   <title>Rail Runner | G0271</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main id="loginScreen" class="screen login-screen">
     <section class="login-card">
-      <div class="eyebrow">G0271 · RACING / VEHICLE</div>
-      <div class="logo-mark">ＲＲ<span>↗</span></div>
+      <div class="eyebrow">G0271 · RAIL OPERATIONS</div>
+      <div class="logo-mark">RR<span>↗</span></div>
       <h1>RAIL <em>RUNNER</em></h1>
-      <p class="subtitle">Keep the line. Clear the damage. Get the crew home.</p>
+      <p class="subtitle">Keep the line. Clear the hazards. Get the crew home.</p>
       <form id="loginForm">
         <label for="username">DRIVER NAME</label>
         <input id="username" type="text" placeholder="Enter driver name" maxlength="18" required>
@@ -23,30 +25,31 @@
       <p class="note">Training terminal · Demo login only</p>
     </section>
   </main>
-
   <main id="gameScreen" class="screen game-screen hidden">
     <header class="header">
-      <div><div class="eyebrow">MAINTENANCE DIVISION · G0271</div><h1>RAIL <em>RUNNER</em></h1></div>
+      <div><div class="eyebrow">MAINTENANCE DIVISION · G0271</div><h1>RAIL <em>RUNNER</em></h1><div id="stageName" class="stage-name">TRAINING YARD</div></div>
       <div class="driver">DRIVER <strong id="driverName">OPERATOR</strong></div>
     </header>
     <section class="layout">
       <div class="game-frame">
-        <canvas id="game" width="900" height="560"></canvas>
+        <canvas id="game" width="900" height="560" aria-label="Rail Runner game playfield"></canvas>
         <div id="overlay" class="overlay">
           <div class="overlay-card">
             <div class="eyebrow">SHIFT BRIEFING</div>
-            <h2 id="overlayTitle">Level 1 · Training Yard</h2>
-            <p id="overlayText">Drive the maintenance cart along the damaged rail line. Stay aligned and cross all repair markers. No time pressure in training.</p>
+            <h2 id="overlayTitle">Stage 1 · Training Yard</h2>
+            <p id="overlayText">Collect repair kits, avoid hazards and reach the end of the line.</p>
             <button id="startBtn" class="primary">START SHIFT →</button>
           </div>
         </div>
       </div>
       <aside class="sidebar">
         <div class="stats">
-          <div class="stat"><span>LEVEL</span><strong id="level">01</strong></div>
+          <div class="stat"><span>STAGE</span><strong id="level">01</strong></div>
           <div class="stat"><span>TIME</span><strong id="time">00:00</strong></div>
-          <div class="stat"><span>SCORE</span><strong id="score">0000</strong></div>
-          <div class="stat"><span>TRACK STATUS</span><strong id="trackStatus">0 / 3</strong></div>
+          <div class="stat"><span>SCORE</span><strong id="score">00000</strong></div>
+          <div class="stat"><span>REPAIRS</span><strong id="trackStatus">0 / 3</strong></div>
+          <div class="stat"><span>PERSONAL BEST</span><strong id="bestScore">00000</strong></div>
+          <div class="stat"><span>RAIL BOLTS</span><strong id="boltCount">0</strong></div>
         </div>
         <section class="status-card">
           <div class="card-label"><i></i> VEHICLE STATUS</div>
@@ -59,11 +62,14 @@
           <p><kbd>W</kbd> / <kbd>↑</kbd> Accelerate</p>
           <p><kbd>S</kbd> / <kbd>↓</kbd> Brake</p>
           <p><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> Steer</p>
-          <p><kbd>SPACE</kbd> Pause / resume</p>
+          <p><kbd>SHIFT</kbd> Boost · <kbd>SPACE</kbd> Pause</p>
         </section>
         <div class="actions">
-          <button id="restartBtn" class="secondary">↻ RESTART LEVEL</button>
-          <button id="nextBtn" class="secondary hidden">NEXT LEVEL →</button>
+          <button id="pauseBtn" class="secondary">Ⅱ PAUSE</button>
+          <button id="soundBtn" class="secondary">♫ SOUND ON</button>
+          <button id="restartBtn" class="secondary">↻ RESTART STAGE</button>
+          <button id="nextBtn" class="secondary hidden">NEXT STAGE →</button>
+          <button id="upgradeBtn" class="secondary">ENGINE UPGRADE · 8 BOLTS</button>
           <button id="logoutBtn" class="quiet">LOG OUT</button>
         </div>
       </aside>
