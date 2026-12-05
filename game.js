@@ -70,7 +70,7 @@ function loop(now) {
   hazards.forEach(h => {
     h.x = CX + Math.sin(anim * h.speed + h.phase) * 63; h.y += (car.v * .17 + 15) * dt;
     if (h.y > H + 20) { h.y = -30; h.hit = false; }
-    if (invincible <= 0 && !h.hit && Math.abs(h.y - car.y) < 29 && Math.abs(h.x - car.x) < 35) {
+    if (invincible <= 0 && !h.hit && Math.abs(h.y - car.y) < 29 && Math.abs(h.x - car.x) < 33) {
       h.hit = true; combo = 0; invincible = 1.05; if (shield) shield = 0; else integrity -= 16;
       car.v *= .58; burst(car.x, car.y, '#ff765d', 12); beep(130, .12);
     }
